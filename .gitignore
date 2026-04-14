@@ -1,0 +1,13 @@
+node_modules/
+build/
+prebuilds/
+*.wasm
+*.o
+*.so
+*.dylib
+*.dll
+.tree-sitter/
+target/
+Cargo.lock
+*.log
+.DS_Store

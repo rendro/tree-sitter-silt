@@ -1,0 +1,105 @@
+================================================================================
+hello world
+================================================================================
+
+fn main() {
+  println("hello")
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (fn_decl
+    name: (identifier)
+    parameters: (fn_parameters)
+    body: (block
+      (call_expression
+        function: (identifier)
+        arguments: (arguments
+          (string
+            (string_content)))))))
+
+================================================================================
+let binding with type annotation
+================================================================================
+
+fn f() {
+  let x: Int = 42
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (fn_decl
+    name: (identifier)
+    parameters: (fn_parameters)
+    body: (block
+      (let_decl
+        pattern: (identifier_pattern
+          (identifier))
+        type: (type_identifier)
+        value: (integer)))))
+
+================================================================================
+pipe expression
+================================================================================
+
+fn f(xs) {
+  xs |> list.map(f) |> list.sum()
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (fn_decl
+    name: (identifier)
+    parameters: (fn_parameters
+      (fn_parameter
+        name: (identifier)))
+    body: (block
+      (pipe_expression
+        left: (pipe_expression
+          left: (identifier)
+          right: (call_expression
+            function: (module_access
+              module: (identifier)
+              name: (identifier))
+            arguments: (arguments
+              (identifier))))
+        right: (call_expression
+          function: (module_access
+            module: (identifier)
+            name: (identifier))
+          arguments: (arguments))))))
+
+================================================================================
+trailing closure without parens
+================================================================================
+
+fn f(xs) {
+  xs |> list.each { x -> println(x) }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (fn_decl
+    name: (identifier)
+    parameters: (fn_parameters
+      (fn_parameter
+        name: (identifier)))
+    body: (block
+      (pipe_expression
+        left: (identifier)
+        right: (trailing_closure_call
+          function: (module_access
+            module: (identifier)
+            name: (identifier))
+          trailing: (lambda
+            (lambda_params
+              (identifier_pattern
+                (identifier)))
+            (call_expression
+              function: (identifier)
+              arguments: (arguments
+                (identifier)))))))))
